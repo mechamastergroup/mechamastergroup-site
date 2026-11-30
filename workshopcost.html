@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MMG WorkshopCost v1.0 | MechaMaster Group</title>
+  <meta name="description" content="Excel-based cost estimation and quotation management for manufacturing workshops.">
+  <link rel="icon" href="looogo.png">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .mmg-products {padding: clamp(2.5rem,6vw,5rem) 0; min-height: 45vh;}
+    .mmg-products .mmg-intro {max-width: 760px; margin: 0 auto 2.5rem; text-align:center;}
+    .mmg-products .mmg-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr)); gap:1.35rem; align-items:start;}
+    .mmg-products .mmg-card {background:#fff; color:#182438; border:1px solid #e2e7ee; border-radius:12px; padding:1rem; box-shadow:0 5px 18px rgba(0,0,0,.12); display:flex; flex-direction:column; gap:.75rem;}
+    .mmg-products .mmg-card a {color:inherit; text-decoration:none;}
+    .mmg-products .mmg-cover {position:relative; aspect-ratio:16/9; border-radius:7px; overflow:hidden; background:linear-gradient(135deg,#0d1b30,#24486b); display:grid; place-items:center; color:#fff; text-align:center;}
+    .mmg-products .mmg-cover img {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#0d1b30;}
+    .mmg-products .mmg-cover-text {padding:1rem; font-size:1.15rem; font-weight:700;}
+    .mmg-products .mmg-card h2 {font-size:1.12rem; line-height:1.4; margin:.6rem 0 .2rem; color:#182438;}
+    .mmg-products .mmg-card p {font-size:.88rem; line-height:1.6; color:#475569; margin:0;}
+    .mmg-products .mmg-meta {display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap; font-size:.8rem;}
+    .mmg-products .mmg-price {font-size:1.12rem; font-weight:700;}
+    .mmg-products .mmg-card .mmg-buy, .mmg-products .mmg-buy {display:inline-flex; justify-content:center; align-items:center; min-height:44px; padding:.7rem 1.2rem; background:#162b46; color:#fff; border:1px solid #162b46; border-radius:6px; text-decoration:none; font-weight:700;}
+    .mmg-products .mmg-buy:hover {background:#24486b;}
+    .mmg-products .mmg-card .mmg-details {display:block; font-weight:600; font-size:.88rem; color:#24486b; text-decoration:underline;}
+    .mmg-products .mmg-back {display:inline-block; margin-bottom:1.5rem; color:var(--text-primary,inherit);}
+    .mmg-products .mmg-detail-grid {display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,3rem); align-items:start;}
+    .mmg-products .mmg-detail-copy {line-height:1.75;}
+    .mmg-products .mmg-detail-copy h1 {font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.2; margin:.5rem 0 1rem;}
+    .mmg-products .mmg-detail-copy h2 {font-size:1.2rem; margin:1.5rem 0 .5rem;}
+    .mmg-products .mmg-detail-copy ul {padding-left:1.3rem; list-style:disc;}
+    .mmg-products .mmg-detail-copy li {margin:.35rem 0;}
+    .mmg-products .mmg-note {font-size:.88rem; color:var(--text-secondary,inherit); margin-top:.75rem;}
+    @media(max-width:760px){.mmg-products .mmg-detail-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <!-- Background Glowing Orbs -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <!-- Header & Navigation Bar -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <img src="looogo.png" alt="MechaMaster Logo">
+        <div class="brand-logo-text">
+          <span class="brand-name">MechaMaster</span>
+          <span class="brand-tag">Group</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="engineering-showcase.html" class="nav-link">Engineering Showcase</a>
+        <a href="3D-modeling.html" class="nav-link">3D CAD Gallery</a>
+        <a href="technical-drawings.html" class="nav-link">Technical Drawings</a>
+        <a href="products.html" class="nav-link active">Digital Products</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Dark / Light Theme Switcher -->
+        <button class="control-btn" id="themeToggle" aria-label="Toggle Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <a href="contact.html" class="btn btn-primary btn-sm">Get in Touch</a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="control-btn mobile-menu-toggle" id="mobileToggle" aria-label="Open Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mmg-products">
+    <div class="container">
+      <a class="mmg-back" href="products.html">← Back to Digital Products</a>
+      <div class="mmg-detail-grid">
+        <div><div class="mmg-cover"><span class="mmg-cover-text">MMG WorkshopCost v1.0</span><img src="workshopcost-v1-cover.png" alt="MMG WorkshopCost v1.0 product cover" onerror="this.hidden=true;this.style.display='none'"></div></div>
+        <div class="mmg-detail-copy">
+          <div class="tech-badge">Digital Engineering Tool · Version 1.0</div>
+          <h1>MMG WorkshopCost v1.0</h1>
+          <p><strong>Professional Cost Estimation &amp; Quotation Management Tool</strong></p>
+          <p>Developed by MechaMaster Group, MMG WorkshopCost is an Excel-based engineering tool designed to streamline cost estimation, pricing and quotation management for manufacturing workshops, machining businesses and engineering professionals.</p>
+          <p class="mmg-price">$25 USD</p>
+          <a class="mmg-buy" href="https://payhip.com/b/QkMsT" target="_blank" rel="noopener noreferrer">Buy Now →</a>
+          <p class="mmg-note">You will be redirected to Payhip for purchase and digital delivery. See the product listing for current pricing and purchase conditions.</p>
+          <h2>Key Features</h2>
+          <ul>
+            <li>Automated cost calculations for materials, labor and machining.</li>
+            <li>Multi-currency pricing and optional VAT.</li>
+            <li>Professional printable quotations and a quotation calculator.</li>
+            <li>Quotation history with automated saving and duplicate checks.</li>
+            <li>Dashboard for monitoring quotation information.</li>
+          </ul>
+          <h2>What's Included</h2>
+          <ul><li>MMG WorkshopCost v1.0 macro-enabled Excel workbook (.xlsm).</li><li>User manual.</li></ul>
+          <h2>System Requirements</h2>
+          <p>Desktop Microsoft Excel with VBA macro support. VBA macros must be enabled for automated features. The workbook has been tested in Excel 2019 on Windows; check the Payhip listing for current compatibility details.</p>
+          <h2>Who Is It For?</h2>
+          <p>Manufacturing and machining workshops, engineering professionals and businesses that prepare cost estimates and customer quotations.</p>
+          <p class="mmg-note">Verify all cost inputs and outputs before using them for commercial decisions.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Master Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand & Description -->
+        <div>
+          <a href="index.html" class="brand-logo">
+            <img src="looogo.png" alt="MechaMaster Logo">
+            <div class="brand-logo-text">
+              <span class="brand-name">MechaMaster</span>
+              <span class="brand-tag">Group</span>
+            </div>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; margin-top: 1.25rem;">
+            MechaMaster Group is an engineering consulting firm specializing in Mechanical Design, MEP Systems, 3D CAD modeling, and FEA/CFD simulations, delivering precision-driven solutions for diverse projects worldwide.
+          </p>
+          <div class="footer-social-row">
+            <a href="https://linkedin.com" target="_blank" class="social-circle" aria-label="LinkedIn">in</a>
+            <a href="https://wa.me" target="_blank" class="social-circle" aria-label="WhatsApp">WA</a>
+            <a href="contact.html" class="social-circle" aria-label="Email">✉</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-column-title">Quick Links</h4>
+          <div class="footer-link-stack">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="3D-modeling.html">3D CAD Gallery</a>
+            <a href="technical-drawings.html">Technical Drawings</a>
+            <a href="products.html">Digital Products</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <!-- Engineering Disciplines -->
+        <div>
+          <h4 class="footer-column-title">Disciplines</h4>
+          <div class="footer-link-stack">
+            <a href="machine-design.html">Machine Design</a>
+            <a href="services.html">MEP & HVAC Systems</a>
+            <a href="3D-modeling.html">3D CAD SolidWorks</a>
+            <a href="heat-exchanger.html">Thermal & FEA/CFD</a>
+            <a href="technical-drawings.html">Shop Drawings GD&T</a>
+          </div>
+        </div>
+
+        <!-- Newsletter & Standards -->
+        <div>
+          <h4 class="footer-column-title">Engineering Digest</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+            Subscribe to receive technical whitepapers, MEP case studies, and CAD design insights.
+          </p>
+          <form id="engineeringNewsletterForm" style="display: flex; gap: 0.5rem;">
+            <input type="email" class="field-input" placeholder="Enter your corporate email..." required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--accent-cyan);">
+            Compliant with ISO 9001:2015, ASME, and ASHRAE Engineering Standards.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>© 2026 MechaMaster Group. All rights reserved.</div>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="about.html">Quality Assurance</a>
+          <a href="contact.html">Consultation Policy</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <div class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll To Top">▲</div>
+
+  <!-- Toast Notification Alert -->
+  <div class="toast-notice" id="toastNotice"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
