@@ -2411,3 +2411,49 @@ body.intro-active {
     display: none;
   }
 }
+
+
+/* MMG — Taller Desktop Header */
+@media (min-width: 1280px) {
+  .header {
+    padding: 2.125rem 0;
+  }
+
+  .header.scrolled {
+    padding: 1.5rem 0;
+  }
+
+  .header .brand-logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .header .control-btn {
+    height: 44px;
+    min-width: 44px;
+  }
+
+  /* Keep page content clear of the fixed header. */
+  main.mmg-products {
+    padding-top: 8.5rem;
+  }
+
+  .header + .projects-section {
+    padding-top: 8.5rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .header .brand-name {
+    font-size: 1.35rem;
+  }
+
+  .header .nav-link {
+    font-size: 0.94rem;
+  }
+
+  .header .header-controls .btn-sm {
+    font-size: 0.9rem;
+    padding: 0.65rem 1rem;
+  }
+}
