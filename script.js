@@ -50,23 +50,96 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTheme(currentTheme);
 
 
-  // 2. Mobile Menu Drawer
-  if (mobileToggleBtn && navMenu) {
+ // 2. Mobile Menu Drawer
 
-    mobileToggleBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
+const headerControls = document.querySelector('.header-controls');
+let menuToggle = mobileToggleBtn;
 
-    navMenu.querySelectorAll('.nav-link').forEach(link => {
+// Automatically create the mobile menu button if missing
+if (!menuToggle && headerControls && navMenu) {
 
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-      });
+  menuToggle = document.createElement('button');
 
-    });
+  menuToggle.id = 'mobileToggle';
+  menuToggle.type = 'button';
+  menuToggle.className = 'control-btn mobile-menu-toggle';
 
+  menuToggle.innerHTML = `
+    <svg width="22" height="22" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2.2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  `;
+
+  headerControls.appendChild(menuToggle);
+}
+
+if (menuToggle && navMenu) {
+
+  menuToggle.setAttribute('aria-controls', 'navMenu');
+
+  function setMenuState(isOpen) {
+
+    navMenu.classList.toggle('open', isOpen);
+
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'
+    );
   }
 
+  setMenuState(false);
+
+  // Open and close the menu
+  menuToggle.addEventListener('click', () => {
+    setMenuState(!navMenu.classList.contains('open'));
+  });
+
+  // Close after selecting a navigation link
+  navMenu.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      setMenuState(false);
+    });
+  });
+
+  // Close when clicking outside the menu
+  document.addEventListener('click', (event) => {
+
+    if (
+      navMenu.classList.contains('open') &&
+      !navMenu.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      setMenuState(false);
+    }
+  });
+
+  // Close using the Escape key
+  document.addEventListener('keydown', (event) => {
+
+    if (
+      event.key === 'Escape' &&
+      navMenu.classList.contains('open')
+    ) {
+      setMenuState(false);
+      menuToggle.focus();
+    }
+  });
+
+  // Reset menu when switching to desktop
+  window.addEventListener('resize', () => {
+
+    if (window.innerWidth >= 1280) {
+      setMenuState(false);
+    }
+  });
+
+}
 
   // 3. Scroll Header & Back To Top Button
   window.addEventListener('scroll', () => {
