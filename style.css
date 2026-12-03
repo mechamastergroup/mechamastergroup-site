@@ -2261,3 +2261,153 @@ body.intro-active {
     }
 
 }
+
+/* ========================================================================== 
+   MMG Header & Navigation — Responsive Layout Update
+   ========================================================================== */
+.header .navbar {
+  max-width: 1600px;
+  gap: 1rem;
+}
+
+.header .brand-logo {
+  flex: 0 0 auto;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.header .brand-logo img {
+  flex-shrink: 0;
+}
+
+.header .header-controls {
+  flex: 0 0 auto;
+  gap: 0.5rem;
+}
+
+@media (min-width: 1280px) {
+  .header .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .header .nav-menu {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(0.65rem, 1vw, 1.15rem);
+    min-width: 0;
+  }
+
+  .header .nav-link {
+    flex: 0 0 auto;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .header .header-controls .btn-sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 1279px) {
+  .header {
+    padding: 0.8rem 0;
+    background: var(--bg-secondary);
+  }
+
+  .header .navbar {
+    gap: 0.75rem;
+  }
+
+  .header .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .header .header-controls {
+    position: relative;
+    z-index: 1001;
+  }
+
+  .header .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .header .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(88vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    padding: 5rem 1.5rem 1.5rem;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+    visibility: hidden;
+    transition: right var(--transition-normal), visibility var(--transition-normal);
+    z-index: 999;
+  }
+
+  .header .nav-menu.open {
+    right: 0;
+    visibility: visible;
+  }
+
+  .header .nav-link {
+    width: 100%;
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: normal;
+  }
+
+  /* Keep navigation accessible on older pages without a menu toggle. */
+  .header:not(:has(.mobile-menu-toggle)) {
+    position: relative;
+  }
+
+  .header:not(:has(.mobile-menu-toggle)) .navbar {
+    flex-wrap: wrap;
+  }
+
+  .header:not(:has(.mobile-menu-toggle)) .nav-menu {
+    position: static;
+    order: 3;
+    flex: 0 0 100%;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 0.25rem 0;
+    gap: 1rem;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow-x: auto;
+    overflow-y: hidden;
+    visibility: visible;
+    transition: none;
+  }
+
+  .header:not(:has(.mobile-menu-toggle)) .nav-link {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .header .header-controls .btn-sm {
+    display: none;
+  }
+}
